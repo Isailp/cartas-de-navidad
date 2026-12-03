@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Escribe una tarjeta de Navidad artesanal paso a paso: elige papel, dedicatoria, motivo grabado y firma. Imprímela o guárdala en PDF.">
+  <meta name="theme-color" content="#122019">
+  <title>Cartas de Navidad — Escribe una tarjeta a mano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@400;600&family=Parisienne&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/animate.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#landing-title">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Cartas de Navidad</span>
+    </div>
+    <p class="site-note">Hechas a mano, sin prisa</p>
+  </header>
+
+  <main class="gift-landing" id="gift-landing">
+    <div class="gift-copy">
+      <p class="eyebrow">Carta Viva · Edición de Navidad</p>
+      <h1 id="landing-title" tabindex="-1">Un regalo que se abre <em>como una carta.</em></h1>
+      <p>Abre una carta de ejemplo o escribe una dedicatoria navideña con tu propio papel, grabado y firma.</p>
+      <div class="gift-actions">
+        <button class="btn btn-primary" type="button" id="show-example">Ver un ejemplo</button>
+        <button class="btn btn-ghost" type="button" id="start-editor">Crear mi carta</button>
+      </div>
+      <a class="gift-reference" href="https://optitech.cloud/regalos/">Visitar Carta Viva</a>
+    </div>
+    <div class="gift-art" aria-hidden="true">
+      <div class="gift-paper"><span class="engraving" style="--engraving: url('assets/engravings/estrella.png')"></span></div>
+      <div class="mail-shape"><div class="mail-front"></div><div class="mail-flap"></div><div class="mail-seal"></div></div>
+    </div>
+  </main>
+
+  <main class="workspace" id="editor" tabindex="-1" hidden>
+    <section class="example-heading" id="example-heading" hidden>
+      <p class="eyebrow">Carta Viva · Ejemplo</p>
+      <h2>Una carta para ti</h2>
+      <p>Abre el sobre para leer la dedicatoria.</p>
+      <div class="gift-actions">
+        <button class="btn btn-primary" type="button" id="edit-example">Crear mi carta</button>
+        <button class="btn btn-ghost" type="button" id="back-to-landing">Volver al inicio</button>
+      </div>
+    </section>
+    <section class="example-heading" id="recipient-heading" hidden>
+      <p class="eyebrow">Carta Viva · Edición de Navidad</p>
+      <h2>Hay una carta para ti</h2>
+      <p>Escribe la clave que recibiste para abrir el regalo.</p>
+      <div class="gift-actions">
+        <button class="btn btn-ghost" type="button" id="exit-gift">Volver al inicio</button>
+      </div>
+    </section>
+
+    <section class="editor-panel" aria-label="Editor de la carta">
+      <nav class="step-track" aria-label="Pasos de la carta">
+        <ol class="steps">
+          <li>
+            <button type="button" class="step-dot is-current" data-goto="1" aria-label="Paso 1: Destinatario" aria-current="step">
+              <span class="step-num">1</span><span class="step-label">Destinatario</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="step-dot" data-goto="2" aria-label="Paso 2: Mensaje" disabled>
+              <span class="step-num">2</span><span class="step-label">Mensaje</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="step-dot" data-goto="3" aria-label="Paso 3: Diseño" disabled>
+              <span class="step-num">3</span><span class="step-label">Diseño</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="step-dot" data-goto="4" aria-label="Paso 4: Vista previa" disabled>
+              <span class="step-num">4</span><span class="step-label">Vista previa</span>
+            </button>
+          </li>
+        </ol>
+      </nav>
+
+      <p class="sr-only" id="step-status" aria-live="polite"></p>
+
+      <div class="steps-body">
+        <section class="step" data-step="1" aria-labelledby="step1-title">
+          <p class="eyebrow">Paso 1 de 4</p>
+          <h2 id="step1-title" tabindex="-1">¿Para quién es la carta?</h2>
+          <p class="lede">Un nombre y un vínculo bastan para empezar. Todo se puede cambiar después.</p>
+
+          <div class="field">
+            <label for="recipient">Nombre de quien la recibe</label>
+            <input id="recipient" name="recipient" type="text" maxlength="40" autocomplete="off"
+                   placeholder="Mamá, Andrés, la familia del tercero…"
+                   aria-required="true" aria-describedby="recipient-help recipient-error">
+            <p class="field-help" id="recipient-help">Aparecerá en el saludo de la tarjeta.</p>
+            <p class="field-error" id="recipient-error" role="alert" hidden></p>
+          </div>
+
+          <fieldset class="field-group">
+            <legend>Vuestra relación</legend>
+            <div class="chip-row" id="relation-group">
+              <label class="chip"><input type="radio" name="relation" value="familia" checked><span>Familia</span></label>
+              <label class="chip"><input type="radio" name="relation" value="amistad"><span>Amistad</span></label>
+              <label class="chip"><input type="radio" name="relation" value="pareja"><span>Pareja</span></label>
+              <label class="chip"><input type="radio" name="relation" value="trabajo"><span>Trabajo</span></label>
+              <label class="chip"><input type="radio" name="relation" value="otro"><span>Otra persona</span></label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="step" data-step="2" aria-labelledby="step2-title" hidden>
+          <p class="eyebrow">Paso 2 de 4</p>
+          <h2 id="step2-title" tabindex="-1">Escribe la dedicatoria</h2>
+          <p class="lede">Dos o tres frases sinceras son suficientes. Si te bloqueas, elige una idea y retócala a tu manera.</p>
+
+          <div class="suggestions">
+            <p class="suggestions-label" id="suggestions-label">Ideas para empezar</p>
+            <div class="suggest-row" id="suggestion-row"></div>
+          </div>
+
+          <div class="field">
+            <label for="message">Tu mensaje</label>
+            <textarea id="message" name="message" rows="4" maxlength="280"
+                      aria-required="true" aria-describedby="message-help message-error"></textarea>
+            <div class="field-foot">
+              <p class="field-help" id="message-help">Entre 12 y 280 caracteres.</p>
+              <p class="counter" id="message-counter">0 / 280</p>
+            </div>
+            <p class="field-error" id="message-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="signature">Firma <span class="optional">(opcional)</span></label>
+            <input id="signature" name="signature" type="text" maxlength="28" autocomplete="off"
+                   placeholder="Tu nombre o un apodo" aria-describedby="signature-help">
+            <p class="field-help" id="signature-help">Si la dejas vacía, la carta quedará solo con la despedida.</p>
+          </div>
+        </section>
+
+        <section class="step" data-step="3" aria-labelledby="step3-title" hidden>
+          <p class="eyebrow">Paso 3 de 4</p>
+          <h2 id="step3-title" tabindex="-1">Elige plantilla, papel y motivo</h2>
+          <p class="lede">Siete plantillas combinan papel, grabado y letra. Elige una o ajusta cada pieza a tu gusto: la tarjeta se actualiza al instante.</p>
+
+          <fieldset class="field-group">
+            <legend>Plantillas</legend>
+            <p class="gallery-help">Un punto de partida ya compuesto. Puedes cambiar el papel, el motivo o la letra después.</p>
+            <div class="template-gallery" id="template-gallery" role="group" aria-label="Plantillas de tarjeta"></div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>Papel</legend>
+            <div class="palette-grid">
+              <label class="palette-option" data-palette="abeto">
+                <input type="radio" name="palette" value="abeto" checked>
+                <span class="palette-swatch" aria-hidden="true"></span>
+                <span class="palette-text"><span class="palette-name">Abeto</span><span class="palette-note">Verde y óxido</span></span>
+              </label>
+              <label class="palette-option" data-palette="oxido">
+                <input type="radio" name="palette" value="oxido">
+                <span class="palette-swatch" aria-hidden="true"></span>
+                <span class="palette-text"><span class="palette-name">Óxido</span><span class="palette-note">Teja y musgo</span></span>
+              </label>
+              <label class="palette-option" data-palette="noche">
+                <input type="radio" name="palette" value="noche">
+                <span class="palette-swatch" aria-hidden="true"></span>
+                <span class="palette-text"><span class="palette-name">Noche</span><span class="palette-note">Azul y latón</span></span>
+              </label>
+              <label class="palette-option" data-palette="vino">
+                <input type="radio" name="palette" value="vino">
+                <span class="palette-swatch" aria-hidden="true"></span>
+                <span class="palette-text"><span class="palette-name">Vino</span><span class="palette-note">Burdeos y pino</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>Motivo grabado</legend>
+            <div class="motif-grid">
+              <label class="motif-option">
+                <input type="radio" name="motif" value="acebo" checked>
+                <span class="motif-thumb engraving" aria-hidden="true" style="--engraving: url('assets/engravings/acebo.png')"></span>
+                <span class="motif-name">Acebo</span>
+              </label>
+              <label class="motif-option">
+                <input type="radio" name="motif" value="estrella">
+                <span class="motif-thumb engraving" aria-hidden="true" style="--engraving: url('assets/engravings/estrella.png')"></span>
+                <span class="motif-name">Estrella</span>
+              </label>
+              <label class="motif-option">
+                <input type="radio" name="motif" value="copo">
+                <span class="motif-thumb engraving" aria-hidden="true" style="--engraving: url('assets/engravings/copo.png')"></span>
+                <span class="motif-name">Copo</span>
+              </label>
+              <label class="motif-option">
+                <input type="radio" name="motif" value="rama">
+                <span class="motif-thumb engraving" aria-hidden="true" style="--engraving: url('assets/engravings/rama.png')"></span>
+                <span class="motif-name">Rama</span>
+              </label>
+              <label class="motif-option">
+                <input type="radio" name="motif" value="campana">
+                <span class="motif-thumb engraving" aria-hidden="true" style="--engraving: url('assets/engravings/campana.png')"></span>
+                <span class="motif-name">Campana</span>
+              </label>
+              <label class="motif-option">
+                <input type="radio" name="motif" value="reno">
+                <span class="motif-thumb engraving" aria-hidden="true" style="--engraving: url('assets/engravings/reno.png')"></span>
+                <span class="motif-name">Reno</span>
+              </label>
+              <label class="motif-option">
+                <input type="radio" name="motif" value="angel">
+                <span class="motif-thumb engraving" aria-hidden="true" style="--engraving: url('assets/engravings/angel.png')"></span>
+                <span class="motif-name">Ángel</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>Letra de la firma</legend>
+            <div class="script-row">
+              <label class="script-option">
+                <input type="radio" name="script" value="caveat" checked>
+                <span class="script-sample script-caveat" aria-hidden="true">Aa</span>
+                <span class="script-name">Suelta</span>
+              </label>
+              <label class="script-option">
+                <input type="radio" name="script" value="clasica">
+                <span class="script-sample script-clasica" aria-hidden="true">Aa</span>
+                <span class="script-name">Clásica</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="field photo-field">
+            <label for="letter-photo-input">Fotos de la carta <span>(opcional)</span></label>
+            <input id="letter-photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photo-help">
+            <p id="photo-help">Hasta 3 fotos JPG, PNG o WebP. Se ajustan al tamaño de la carta.</p>
+            <ul id="photo-list" class="photo-list" aria-label="Fotos añadidas" hidden></ul>
+            <p id="photo-status" role="status"></p>
+          </div>
+
+        </section>
+
+        <section class="step" data-step="4" aria-labelledby="step4-title" hidden>
+          <p class="eyebrow">Paso 4 de 4</p>
+          <h2 id="step4-title" tabindex="-1">Tu carta está lista</h2>
+          <p class="lede">Revísala en la vista previa y llévala al papel. En el diálogo de impresión puedes elegir «Guardar como PDF».</p>
+
+          <dl class="summary">
+            <div><dt>Para</dt><dd id="sum-name">Mamá</dd></div>
+            <div><dt>Firma</dt><dd id="sum-signature">Lucía</dd></div>
+            <div><dt>Diseño</dt><dd id="sum-design">Abeto · Acebo</dd></div>
+          </dl>
+
+          <div class="step-actions">
+            <button type="button" class="btn btn-primary" id="print-btn" disabled>Imprimir o guardar en PDF</button>
+            <button type="button" class="btn btn-ghost" id="reset-btn">Empezar otra carta</button>
+            <button type="button" class="btn btn-quiet" id="back-to-design">Volver al diseño</button>
+          </div>
+          <details class="share-panel">
+            <summary>Compartir con clave</summary>
+            <form id="share-form" class="gift-form">
+              <label for="share-key">Clave para abrir el regalo</label>
+              <input id="share-key" type="password" required minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="share-help" placeholder="12 caracteres o más">
+              <p id="share-help">Usa una frase larga y envíala por separado a quien reciba el enlace.</p>
+              <button type="submit" class="btn btn-primary">Crear enlace</button>
+              <div id="share-result" class="gift-form" hidden>
+                <label for="share-url">Enlace de la carta</label>
+                <input id="share-url" type="text" readonly>
+                <button type="button" class="btn btn-ghost" id="copy-gift">Copiar enlace</button>
+              </div>
+              <p id="share-status" role="status"></p>
+            </form>
+          </details>
+
+          <p class="print-hint">La tarjeta se imprime sola, sin la interfaz, en una hoja A4 vertical.</p>
+        </section>
+      </div>
+
+      <div class="step-nav" id="step-nav">
+        <button type="button" class="btn btn-ghost" id="back-btn" hidden>Anterior</button>
+        <button type="button" class="btn btn-primary" id="next-btn">Continuar</button>
+      </div>
+    </section>
+
+    <aside class="preview-column" aria-label="Vista previa de la tarjeta">
+      <div class="preview-head">
+        <span>Vista previa</span>
+        <span class="preview-meta" id="preview-meta">Abeto · Acebo</span>
+      </div>
+
+      <div class="card-stage" id="card-stage">
+        <div class="mail-gate" id="mail-gate" hidden>
+          <div class="mail-shape" aria-hidden="true">
+            <div class="mail-slip"><span class="engraving" style="--engraving: url('assets/engravings/estrella.png')"></span></div>
+            <div class="mail-front"></div>
+            <div class="mail-flap"></div>
+            <div class="mail-seal"></div>
+          </div>
+          <form id="unlock-gift" class="gift-form" hidden>
+            <label for="unlock-key">Clave para abrir el regalo</label>
+            <input id="unlock-key" type="password" required maxlength="128" autocomplete="off" aria-describedby="unlock-status">
+            <button type="submit" class="btn btn-primary" aria-controls="card">Abrir regalo</button>
+            <p id="unlock-status" role="status"></p>
+          </form>
+
+          <button class="btn btn-primary" id="open-envelope" type="button" aria-controls="card">Abrir sobre</button>
+        </div>
+        <div class="card-wrap" id="card-wrap">
+          <article class="card" id="card" tabindex="-1" data-palette="abeto" data-motif="acebo" aria-label="Tarjeta de Navidad">
+            <svg class="card-grain" aria-hidden="true" focusable="false">
+              <filter id="paper-noise">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence>
+                <feColorMatrix type="saturate" values="0"></feColorMatrix>
+              </filter>
+              <rect width="100%" height="100%" filter="url(#paper-noise)"></rect>
+            </svg>
+            <div class="card-inner">
+              <div class="card-emblem" aria-hidden="true">
+                <span class="card-rule"></span>
+                <span class="card-motif engraving" id="card-motif" style="--engraving: url('assets/engravings/acebo.png')"></span>
+                <span class="card-rule"></span>
+              </div>
+              <p class="card-to">Para <span id="pv-name">Mamá</span>,</p>
+              <p class="card-message" id="pv-message">Que esta Navidad te traiga la calma de la nieve y el calor de los que te queremos. Gracias por cada invierno a tu lado.</p>
+              <div class="letter-photos" id="letter-photos" hidden></div>
+              <div class="card-sign">
+                <p class="card-signoff" id="pv-signoff">Con todo mi cariño,</p>
+                <p class="card-signature" id="pv-signature" data-script="caveat">Lucía</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <p class="preview-note">La tarjeta se actualiza mientras escribes.</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <span>Un taller pequeño para escribir despacio.</span>
+    <span>Navidad 2026</span>
+  </footer>
+
+  <dialog class="dialog" id="reset-dialog" aria-labelledby="reset-title">
+    <form method="dialog">
+      <h2 id="reset-title">¿Empezar otra carta?</h2>
+      <p>Se borrarán la dedicatoria, la firma, el diseño y las fotos actuales. No se puede deshacer.</p>
+      <div class="dialog-actions">
+        <button type="submit" class="btn btn-ghost" value="cancel">Cancelar</button>
+        <button type="submit" class="btn btn-primary" value="confirm">Sí, empezar de nuevo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="gift.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
